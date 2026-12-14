@@ -313,7 +313,7 @@ function buildTailwind() {
   ensureDir(course);
   const cards = tailwindWeeks.map(([title, description, topics], i) => detailsCard({
     number: i + 1, title, description, topics, href: `week-${i + 1}.html`,
-    color: i === 8 ? "mint" : weekColor(i + 1),
+    color: i === 8 ? "final" : weekColor(i + 1),
   })).join("");
   courseHome({ course, courseName, eyebrow: "Software Development · Jaar 2",
     intro: "Van je eerste utility tot een interface die werkt op mobiel en desktop.",

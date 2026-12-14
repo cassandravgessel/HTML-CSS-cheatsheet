@@ -316,6 +316,7 @@ ol {
 .card--sage { background: var(--color-sage); }
 .card--lilac { background: var(--color-lilac); }
 .card--aqua { background: var(--color-aqua); }
+.card--final { background: #aebff0; }
 
 .tag-list {
   display: flex;
