@@ -184,8 +184,18 @@ function detailsCard({ number, title, description, topics, href, color }) {
   return `<details class="week-card card card--${color}"><summary><span class="week-card__number">${String(number).padStart(2, "0")}</span><span class="week-card__summary"><span class="eyebrow">Week ${number}</span><strong>${escapeHtml(title)}</strong><span class="week-card__topics">${topics.map(escapeHtml).join(" · ")}</span></span><span class="week-card__toggle" aria-hidden="true"></span></summary><div class="week-card__details"><p>${escapeHtml(description)}</p><ul class="tag-list">${topics.map((t) => `<li class="tag">${escapeHtml(t)}</li>`).join("")}</ul><a class="card-link" href="${href}">Bekijk week ${number} <span aria-hidden="true">-&gt;</span></a></div></details>`;
 }
 
-function courseHome({ course, courseName, eyebrow, intro, cards, startHref, art }) {
-  const content = `<main id="main-content"><section class="home-hero"><div class="container home-hero__grid"><div class="home-hero__content"><p class="eyebrow">${eyebrow}</p><h1>${courseName}<br><span>Cheatsheet</span></h1><p class="hero-copy">${intro}</p><a class="button" href="${startHref}">Begin bij de eerste week <span aria-hidden="true">-&gt;</span></a></div><div class="hero-art" aria-hidden="true"><span class="code-sticker">${art}</span></div></div></section><section class="week-overview section section--white"><div class="container"><div class="section-heading"><p class="eyebrow">Alle lesstof bij elkaar</p><h2>Kies je week</h2><p>Open een kaart om te zien welke onderwerpen je die week kunt opzoeken.</p></div><div class="card-grid">${cards}</div></div></section></main>`;
+const courseMarks = { "html-css": ["html5", "css"], javascript: ["javascript"], php: ["php"], tailwind: ["tailwindcss"] };
+
+function courseMark(course, prefix, large = false) {
+  const marks = courseMarks[course];
+  return '<span aria-hidden="true" style="display:inline-flex;align-items:center;gap:.3rem">' + marks.map((mark) => {
+    const size = marks.length > 1 ? (large ? 43 : 27) : mark === "javascript" ? (large ? 54 : 32) : (large ? 76 : 49);
+    return `<img src="${prefix}assets/logos/${mark}.svg" alt="" width="${size}" height="${size}">`;
+  }).join("") + '</span>';
+}
+
+function courseHome({ course, courseName, eyebrow, intro, cards, startHref }) {
+  const content = `<main id="main-content"><section class="home-hero"><div class="container home-hero__grid"><div class="home-hero__content"><p class="eyebrow">${eyebrow}</p><h1>${courseName}<br><span>Cheatsheet</span></h1><p class="hero-copy">${intro}</p><a class="button" href="${startHref}">Begin bij de eerste week <span aria-hidden="true">-&gt;</span></a></div><div class="hero-art" aria-hidden="true"><span class="code-sticker">${courseMark(course, "../", true)}</span></div></div></section><section class="week-overview section section--white"><div class="container"><div class="section-heading"><p class="eyebrow">Alle lesstof bij elkaar</p><h2>Kies je week</h2><p>Open een kaart om te zien welke onderwerpen je die week kunt opzoeken.</p></div><div class="card-grid">${cards}</div></div></section></main>`;
   fs.writeFileSync(path.join(root, course, "index.html"), template({ title: "Overzicht", courseName, course, content, bodyClass: "home-page", depth: 1 }));
 }
 
@@ -201,11 +211,11 @@ function lessonContent({ courseName, course, week, title, html, hrefBack, curren
 
 function buildPortal() {
   const cards = [
-    ["HTML & CSS", "Bouw webpagina’s en geef ze vorm met CSS.", "html-css/index.html", "&lt;/&gt;", "mint", "Periode 1 · week 2 t/m 7"],
-    ["JavaScript", "Maak webpagina’s interactief met logica, events en timers.", "javascript/index.html", "JS", "lavender", "Periode 2 · week 1 t/m 8"],
-    ["PHP", "Werk server-side met formulieren, databases, CRUD en login.", "php/index.html", "PHP", "sky", "Periode 3 en 4"],
-    ["Tailwind", "Bouw interfaces met de utilities van Tailwind CSS v4.", "tailwind/index.html", "TW", "butter", "Jaar 2 · week 1 t/m 9"],
-  ].map(([title, text, href, icon, color, meta]) => `<a class="course-card card card--${color}" href="${href}"><span class="course-card__icon">${icon}</span><p class="eyebrow">${meta}</p><h2>${title}</h2><p>${text}</p><span class="card-link">Open cheatsheet <span aria-hidden="true">-&gt;</span></span></a>`).join("");
+    ["HTML & CSS", "Bouw webpagina’s en geef ze vorm met CSS.", "html-css/index.html", "html-css", "mint", "Periode 1 · week 2 t/m 7"],
+    ["JavaScript", "Maak webpagina’s interactief met logica, events en timers.", "javascript/index.html", "javascript", "lavender", "Periode 2 · week 1 t/m 8"],
+    ["PHP", "Werk server-side met formulieren, databases, CRUD en login.", "php/index.html", "php", "sky", "Periode 3 en 4"],
+    ["Tailwind", "Bouw interfaces met de utilities van Tailwind CSS v4.", "tailwind/index.html", "tailwind", "butter", "Jaar 2 · week 1 t/m 9"],
+  ].map(([title, text, href, icon, color, meta]) => `<a class="course-card card card--${color}" href="${href}"><span class="course-card__icon">${courseMark(icon, "")}</span><p class="eyebrow">${meta}</p><h2>${title}</h2><p>${text}</p><span class="card-link">Open cheatsheet <span aria-hidden="true">-&gt;</span></span></a>`).join("");
   const content = `<main id="main-content"><section class="portal-hero"><div class="container"><p class="eyebrow">Software Development · Naslagwerk</p><h1>Kies je<br><span>cheatsheet</span></h1><p>Zoek uitleg en codevoorbeelden terug voor HTML &amp; CSS, JavaScript en PHP.</p></div></section><section class="section section--white"><div class="container portal-grid">${cards}</div></section></main>`;
   fs.writeFileSync(path.join(root, "index.html"), template({ title: "Cheatsheets", courseName: "Alle cheatsheets", course: "portal", content, depth: 0, bodyClass: "portal-page" }));
 }
@@ -217,7 +227,7 @@ function buildHtmlCss() {
     const topics = (m[3].match(/\*\*Onderwerpen:\*\* ([^\n]+)/)?.[1] || "").split(", ").filter(Boolean).slice(0, 4);
     return detailsCard({ number: +m[1], title: m[2], description: m[3].split(/\n\n/)[0].trim(), topics, href: `week-${m[1]}.html`, color: weekColor(+m[1]) });
   }).join("");
-  courseHome({ course: "html-css", courseName: "HTML &amp; CSS", eyebrow: "Programmeren P1 · Naslagwerk", intro: "Alles wat je per week nodig hebt om HTML en CSS terug te zoeken, met korte uitleg en duidelijke codevoorbeelden.", cards, startHref: "week-2.html", art: "&lt;/&gt;" });
+  courseHome({ course: "html-css", courseName: "HTML &amp; CSS", eyebrow: "Programmeren P1 · Naslagwerk", intro: "Alles wat je per week nodig hebt om HTML en CSS terug te zoeken, met korte uitleg en duidelijke codevoorbeelden.", cards, startHref: "week-2.html" });
   for (const week of htmlWeeks) {
     const source = fs.readFileSync(path.join(root, `content/week-${week}.md`), "utf8");
     const title = source.split("\n")[0].replace(/^# Week \d+ - /, "").trim();
@@ -231,7 +241,7 @@ function buildHtmlCss() {
 function buildJavascript() {
   ensureDir("javascript");
   const cards = jsMeta.map(([title, description, topics], i) => detailsCard({ number: i + 1, title, description, topics, href: `week-${i + 1}.html`, color: weekColor(i + 1) })).join("");
-  courseHome({ course: "javascript", courseName: "JavaScript", eyebrow: "Programmeren P2 · Naslagwerk", intro: "Van variabelen en functies tot events, arrays en timers. Gebruik deze pagina’s om JavaScript snel terug te zoeken.", cards, startHref: "week-1.html", art: "JS" });
+  courseHome({ course: "javascript", courseName: "JavaScript", eyebrow: "Programmeren P2 · Naslagwerk", intro: "Van variabelen en functies tot events, arrays en timers. Gebruik deze pagina’s om JavaScript snel terug te zoeken.", cards, startHref: "week-1.html" });
   jsWeeks.forEach((week) => {
     const legacyPath = path.join(root, `old_content/JavaScript-Cheatsheet-main/pages/week${week}.html`);
     const currentPath = path.join(root, `javascript/week-${week}.html`);
@@ -257,7 +267,7 @@ function buildPhp() {
     }).join("");
     return `<section class="section php-period${period === 3 ? " section--white" : ""}" id="periode-${period}"><div class="container"><div class="section-heading"><p class="eyebrow">Periode ${period}</p><h2>${period === 3 ? "PHP-basis, Create & Read" : "CRUD, login & sessions"}</h2><p>${period === 3 ? "Van de basis van PHP tot formulieren, databases en gegevens toevoegen." : "Van gegevens aanpassen en verwijderen tot accounts en beveiligde pagina’s."}</p></div><div class="card-grid">${cards}</div></div></section>`;
   }).join("");
-  const content = `<main id="main-content"><section class="home-hero"><div class="container home-hero__grid"><div><p class="eyebrow">Eerstejaars Software Development</p><h1>PHP<br><span>Cheatsheet</span></h1><p class="hero-copy">Praktische uitleg over server-side code, databases, formulieren, CRUD en inloggen.</p><a class="button" href="#periode-3">Bekijk alle weken <span aria-hidden="true">v</span></a></div><div class="hero-art" aria-hidden="true"><span class="code-sticker">PHP</span></div></div></section>${periodSections}</main>`;
+  const content = `<main id="main-content"><section class="home-hero"><div class="container home-hero__grid"><div><p class="eyebrow">Eerstejaars Software Development</p><h1>PHP<br><span>Cheatsheet</span></h1><p class="hero-copy">Praktische uitleg over server-side code, databases, formulieren, CRUD en inloggen.</p><a class="button" href="#periode-3">Bekijk alle weken <span aria-hidden="true">v</span></a></div><div class="hero-art" aria-hidden="true"><span class="code-sticker">${courseMark("php", "../", true)}</span></div></div></section>${periodSections}</main>`;
   fs.writeFileSync(path.join(root, "php/index.html"), template({ title: "Overzicht", courseName: "PHP", course: "php", content, depth: 1, bodyClass: "home-page" }));
   [3, 4].forEach((period) => phpWeeks.forEach((week) => {
     const legacyPath = path.join(root, `old_content/PHP-cheatsheet-main/periode-${period}/week-${String(week).padStart(2, "0")}.html`);
@@ -317,7 +327,8 @@ function buildTailwind() {
   })).join("");
   courseHome({ course, courseName, eyebrow: "Software Development · Jaar 2",
     intro: "Van je eerste utility tot een interface die werkt op mobiel en desktop.",
-    cards, startHref: "week-1.html", art: "TW" });
+    cards, startHref: "week-1.html",
+  });
 
   tailwindWeeks.forEach(([title], index) => {
     const week = index + 1;
