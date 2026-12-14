@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Week 7 - Formulieren en interactieve toestanden uit de Tailwind cheatsheet."><meta name="theme-color" content="#e8f2eb">
+<title>Week 7 - Formulieren en interactieve toestanden | Tailwind Cheatsheet</title>
+<link rel="stylesheet" href="../assets/css/styles.css?v=20261214-2">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js" defer></script>
+<script src="../assets/js/main.js" defer></script></head>
+<body class="week-page lesson-page--compact lesson-page--tailwind" data-root="../"><a class="skip-link" href="#main-content">Ga direct naar de inhoud</a>
+<header class="site-header"><div class="brand-row container"><a class="brand" href="../index.html">casscodes<span aria-hidden="true">*</span></a><p class="course-label">Cursus <strong>Tailwind</strong></p><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="week-navigation">Menu</button></div><div class="site-search container" role="search"><label class="visually-hidden" for="site-search-input">Zoek in alle cheatsheets</label><div class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="site-search-input" type="search" placeholder="Zoek een term..." autocomplete="off" aria-controls="search-results" aria-expanded="false"><span class="search-shortcut" aria-hidden="true">/</span><ul class="search-results" id="search-results" role="listbox" hidden></ul></div></div><nav class="week-nav" id="week-navigation" aria-label="Cheatsheet navigatie"><div class="container"><ul><li><a href="index.html">Overzicht</a></li><li><a href="week-1.html">Week 1</a></li><li><a href="week-2.html">Week 2</a></li><li><a href="week-3.html">Week 3</a></li><li><a href="week-4.html">Week 4</a></li><li><a href="week-5.html">Week 5</a></li><li><a href="week-6.html">Week 6</a></li><li><a href="week-7.html" aria-current="page">Week 7</a></li><li><a href="week-8.html">Week 8</a></li><li><a href="week-9.html">Week 9</a></li><li class="nav-courses"><a href="../index.html">Alle cursussen</a></li></ul></div></nav></header>
+<main id="main-content"><div class="container"><nav class="breadcrumb"><a href="index.html">Overzicht</a><span aria-hidden="true">/</span><span>Week 7</span></nav></div><header class="lesson-hero"><div class="container"><p class="eyebrow">Week 7</p><h1>Formulieren en interactieve toestanden</h1></div></header><article class="lesson-content container"><nav class="lesson-toc" aria-labelledby="lesson-toc-title"><p id="lesson-toc-title">Op deze pagina</p><ol><li><a href="#lesdoelen">Lesdoelen</a></li><li><a href="#korte-herhaling">Korte herhaling</a></li><li><a href="#nieuwe-theorie">Nieuwe theorie</a></li><li><a href="#overzicht-van-utilities">Overzicht van utilities</a></li><li><a href="#codevoorbeeld">Codevoorbeeld</a></li><li><a href="#hoe-zoek-je-dit-zelf-op">Hoe zoek je dit zelf op?</a></li><li><a href="#veelgemaakte-fouten">Veelgemaakte fouten</a></li><li><a href="#zelf-controleren">Zelf controleren</a></li><li><a href="#handige-documentatie">Handige documentatie</a></li></ol></nav><h2 id="lesdoelen">Lesdoelen<a class="heading-link" href="#lesdoelen" aria-label="Link naar Lesdoelen">#</a></h2>
+<p>Na deze week kun je duidelijke labels, toestanden en korte transities combineren. Je kunt minstens één utility koppelen aan gewone CSS en uitleggen waarom je die kiest.</p>
+<h2 id="korte-herhaling">Korte herhaling<a class="heading-link" href="#korte-herhaling" aria-label="Link naar Korte herhaling">#</a></h2>
+<p>Kijk terug naar <a href="week-6.html">week 6</a> voor toetsenbordnavigatie en zichtbare links. Gebruik de Play CDN uit <a href="week-1.html">week 1</a> in je oefenbestand.</p>
+<h2 id="nieuwe-theorie">Nieuwe theorie<a class="heading-link" href="#nieuwe-theorie" aria-label="Link naar Nieuwe theorie">#</a></h2>
+<p>Een <code>label</code> met <code>for</code> verwijst naar de <code>id</code> van het veld. Een placeholder is tijdelijke voorbeeldtekst. <code>hover:</code> reageert bij aanwijzen, <code>focus:</code> als een element focus heeft, en <code>focus-visible:</code> wanneer de browser een zichtbare focusindicator passend vindt. Gebruik een echt <code>disabled</code> attribuut om een knop uit te schakelen.</p>
+<p>Met gewone CSS schrijf je deze eigenschappen in een selector voor je eigen class. Met Tailwind voeg je de bijbehorende utilities direct aan het element toe.</p>
+<h2 id="overzicht-van-utilities">Overzicht van utilities<a class="heading-link" href="#overzicht-van-utilities" aria-label="Link naar Overzicht van utilities">#</a></h2>
+<p>De waarden hieronder gaan uit van het standaardthema. Bij spacing gebruikt Tailwind meestal een berekening met de themavariabele <code>--spacing</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Utility</th>
+<th>CSS-equivalent</th>
+<th>Wat doet het?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>placeholder:text-slate-500</code></td>
+<td>color op ::placeholder</td>
+<td>Stijl voor voorbeeldtekst</td>
+</tr>
+<tr>
+<td><code>hover:bg-indigo-800</code></td>
+<td>background-color bij hover</td>
+<td>Feedback voor muis of trackpad</td>
+</tr>
+<tr>
+<td><code>focus:border-indigo-700</code></td>
+<td>border-color bij :focus</td>
+<td>Laat zien in welk veld je typt</td>
+</tr>
+<tr>
+<td><code>focus-visible:outline-2</code></td>
+<td>outline-width: 2px bij :focus-visible</td>
+<td>Zichtbare focusrand</td>
+</tr>
+<tr>
+<td><code>disabled:opacity-50</code></td>
+<td>opacity: 0.5 bij :disabled</td>
+<td>Tempert de stijl van een uitgeschakelde knop</td>
+</tr>
+<tr>
+<td><code>transition-colors</code></td>
+<td>transition-property voor kleureigenschappen</td>
+<td>Verzacht kleurwissels</td>
+</tr>
+<tr>
+<td><code>duration-150</code></td>
+<td>transition-duration: 150ms</td>
+<td>Houdt de overgang kort</td>
+</tr>
+<tr>
+<td><code>motion-reduce:transition-none</code></td>
+<td>transition-property: none bij reduced motion</td>
+<td>Respecteert minder beweging</td>
+</tr>
+</tbody></table>
+<h2 id="codevoorbeeld">Codevoorbeeld<a class="heading-link" href="#codevoorbeeld" aria-label="Link naar Codevoorbeeld">#</a></h2>
+<pre><code class="language-html">&lt;label for=&quot;zoekterm&quot;&gt;Boektitel&lt;/label&gt;
+&lt;input id=&quot;zoekterm&quot; type=&quot;search&quot; placeholder=&quot;Bijv. Atlas&quot;
+       class=&quot;rounded border border-slate-400 placeholder:text-slate-500 focus:border-indigo-700&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;bg-indigo-700 px-4 py-2 text-white transition-colors duration-150 hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none&quot;&gt;Zoek&lt;/button&gt;
+&lt;button type=&quot;button&quot; disabled class=&quot;disabled:opacity-50&quot;&gt;Reserveer&lt;/button&gt;
+</code></pre>
+<p>Het label blijft staan. Druk op Tab om de focus te zien. Een e-mailveld gebruik je met <code>type=&quot;email&quot;</code> en een wachtwoordveld met <code>type=&quot;password&quot;</code>. Werk met fictieve gegevens. Simuleer voor de bonus verminderde beweging in de browser en test opnieuw.</p>
+<h2 id="hoe-zoek-je-dit-zelf-op">Hoe zoek je dit zelf op?<a class="heading-link" href="#hoe-zoek-je-dit-zelf-op" aria-label="Link naar Hoe zoek je dit zelf op?">#</a></h2>
+<p><strong>Ik wil toetsenbordgebruikers laten zien waar ze zijn.</strong> Zoek in de <a href="https://tailwindcss.com/docs/">Tailwind-documentatie</a> op <code>focus visible</code>. Lees de variant en combineer hem met <code>outline-2</code> en eventueel <code>outline-offset-2</code>. Test met Tab.</p>
+<table>
+<thead>
+<tr>
+<th>Als je deze utility wilt begrijpen</th>
+<th>Zoek op</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>placeholder:text-slate-500</code></td>
+<td><a href="https://tailwindcss.com/docs/hover-focus-and-other-states">hover focus and other states</a></td>
+</tr>
+<tr>
+<td><code>hover:bg-indigo-800</code></td>
+<td><a href="https://tailwindcss.com/docs/hover-focus-and-other-states">hover focus and other states</a></td>
+</tr>
+<tr>
+<td><code>focus:border-indigo-700</code></td>
+<td><a href="https://tailwindcss.com/docs/hover-focus-and-other-states">hover focus and other states</a></td>
+</tr>
+<tr>
+<td><code>focus-visible:outline-2</code></td>
+<td><a href="https://tailwindcss.com/docs/outline-width">outline width</a></td>
+</tr>
+<tr>
+<td><code>disabled:opacity-50</code></td>
+<td><a href="https://tailwindcss.com/docs/opacity">opacity</a></td>
+</tr>
+<tr>
+<td><code>transition-colors</code></td>
+<td><a href="https://tailwindcss.com/docs/transition-property">transition property</a></td>
+</tr>
+<tr>
+<td><code>duration-150</code></td>
+<td><a href="https://tailwindcss.com/docs/transition-duration">transition duration</a></td>
+</tr>
+<tr>
+<td><code>motion-reduce:transition-none</code></td>
+<td><a href="https://tailwindcss.com/docs/hover-focus-and-other-states">hover focus and other states</a></td>
+</tr>
+</tbody></table>
+<section class="lesson-panel lesson-panel--warning" aria-labelledby="veelgemaakte-fouten"><h2 id="veelgemaakte-fouten"><svg class="lesson-panel__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3Zm0 6v5m0 3v1"/></svg>Veelgemaakte fouten<a class="heading-link" href="#veelgemaakte-fouten" aria-label="Link naar Veelgemaakte fouten">#</a></h2>
+<p><code>disabled:opacity-50</code> schakelt een knop niet uit. Verwijder de standaard focusring alleen als je een goed zichtbaar alternatief toevoegt. Gebruik een placeholder nooit als vervanging voor een label.</p>
+</section><section class="lesson-panel lesson-panel--practice" aria-labelledby="zelf-controleren"><h2 id="zelf-controleren"><svg class="lesson-panel__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Zelf controleren<a class="heading-link" href="#zelf-controleren" aria-label="Link naar Zelf controleren">#</a></h2>
+<ol role="list">
+<li>Wanneer verdwijnt een placeholder?</li>
+<li>Welke combinatie schakelt een knop uit én geeft hem een andere stijl?</li>
+</ol>
+</section><section class="lesson-panel lesson-panel--resources" aria-labelledby="handige-documentatie"><h2 id="handige-documentatie"><svg class="lesson-panel__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1v15"/></svg>Handige documentatie<a class="heading-link" href="#handige-documentatie" aria-label="Link naar Handige documentatie">#</a></h2>
+<ul>
+<li><a href="https://tailwindcss.com/docs/hover-focus-and-other-states">hover focus and other states</a></li>
+<li><a href="https://tailwindcss.com/docs/outline-width">outline width</a></li>
+<li><a href="https://tailwindcss.com/docs/opacity">opacity</a></li>
+<li><a href="https://tailwindcss.com/docs/transition-property">transition property</a></li>
+<li><a href="https://tailwindcss.com/docs/transition-duration">transition duration</a></li>
+</ul>
+</section></article></main><footer class="site-footer"><div class="site-footer__inner container"><div><a class="footer-brand" href="../index.html">casscodes*</a><p>Code helder uitgelegd.</p></div><nav><a href="../index.html">Alle cursussen</a> <span aria-hidden="true">·</span> <a href="https://casscodes.com">casscodes.com</a></nav></div></footer></body></html>

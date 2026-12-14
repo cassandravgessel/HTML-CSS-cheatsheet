@@ -147,11 +147,8 @@ function buildLessonToc(html) {
 }
 
 function nav(course, current, prefix) {
-  const items = course === "html-css"
-    ? htmlWeeks.map((w) => [`week-${w}.html`, `Week ${w}`, w])
-    : course === "javascript"
-      ? jsWeeks.map((w) => [`week-${w}.html`, `Week ${w}`, w])
-      : [];
+  const weeks = { "html-css": htmlWeeks, javascript: jsWeeks, tailwind: tailwindWeeks.map((_, i) => i + 1) };
+  const items = (weeks[course] || []).map((week) => [`week-${week}.html`, `Week ${week}`, week]);
   const links = [["index.html", "Overzicht", null], ...items]
     .map(([href, label, id]) => `<li><a href="${href}"${current === id ? ' aria-current="page"' : ""}>${label}</a></li>`).join("");
   return `<ul>${links}<li class="nav-courses"><a href="${prefix}index.html">Alle cursussen</a></li></ul>`;
@@ -159,12 +156,12 @@ function nav(course, current, prefix) {
 
 function template({ title, courseName, course, content, current = null, depth = 1, bodyClass = "" }) {
   const prefix = "../".repeat(depth);
-  const styleVersion = "20261030-4";
+  const styleVersion = course === "tailwind" ? "20261214-2" : "20261030-4";
   const localPrefix = "../".repeat(Math.max(0, depth - 1));
   const phpPeriod = String(current).startsWith("4-") ? 4 : 3;
   const phpWeekLinks = phpWeeks.map((week) => `<li><a href="${localPrefix}periode-${phpPeriod}/week-${String(week).padStart(2, "0")}.html"${current === `${phpPeriod}-${week}` ? ' aria-current="page"' : ""}>Week ${week}</a></li>`).join("");
   const navHtml = course === "portal"
-    ? `<ul><li><a href="html-css/index.html">HTML &amp; CSS</a></li><li><a href="javascript/index.html">JavaScript</a></li><li><a href="php/index.html">PHP</a></li></ul>`
+    ? `<ul><li><a href="html-css/index.html">HTML &amp; CSS</a></li><li><a href="javascript/index.html">JavaScript</a></li><li><a href="php/index.html">PHP</a></li><li><a href="tailwind/index.html">Tailwind</a></li></ul>`
     : course === "php"
     ? `<ul><li><a href="${localPrefix}index.html"${current === null ? ' aria-current="page"' : ""}>Overzicht</a></li>${current === null ? `<li><a href="#periode-3">Periode 3</a></li><li><a href="#periode-4">Periode 4</a></li>` : phpWeekLinks}<li class="nav-courses"><a href="${prefix}index.html">Alle cursussen</a></li></ul>`
     : nav(course, current, prefix);
@@ -195,10 +192,11 @@ function courseHome({ course, courseName, eyebrow, intro, cards, startHref, art 
 function lessonContent({ courseName, course, week, title, html, hrefBack, current, depth = 1, label = `Week ${week}` }) {
   const localPrefix = depth === 1 ? "" : "../".repeat(depth - 1);
   html = sanitizeSymbols(html);
-  const isCompactLesson = course === "javascript";
+  const isCompactLesson = ["javascript", "tailwind"].includes(course);
   const toc = isCompactLesson ? buildLessonToc(html) : "";
   const content = `<main id="main-content"><div class="container"><nav class="breadcrumb"><a href="${localPrefix}${hrefBack}">Overzicht</a><span aria-hidden="true">/</span><span>${label}</span></nav></div><header class="lesson-hero"><div class="container"><p class="eyebrow">${label}</p><h1>${escapeHtml(title)}</h1></div></header><article class="lesson-content container">${toc}${html}</article></main>`;
-  return template({ title: `${label} - ${title}`, courseName, course, content, current, depth, bodyClass: `week-page${isCompactLesson ? " lesson-page--compact" : ""}` });
+  const bodyClass = ["week-page", isCompactLesson && "lesson-page--compact", course === "tailwind" && "lesson-page--tailwind"].filter(Boolean).join(" ");
+  return template({ title: `${label} - ${title}`, courseName, course, content, current, depth, bodyClass });
 }
 
 function buildPortal() {
@@ -206,6 +204,7 @@ function buildPortal() {
     ["HTML & CSS", "Bouw webpagina’s en geef ze vorm met CSS.", "html-css/index.html", "&lt;/&gt;", "mint", "Periode 1 · week 2 t/m 7"],
     ["JavaScript", "Maak webpagina’s interactief met logica, events en timers.", "javascript/index.html", "JS", "lavender", "Periode 2 · week 1 t/m 8"],
     ["PHP", "Werk server-side met formulieren, databases, CRUD en login.", "php/index.html", "PHP", "sky", "Periode 3 en 4"],
+    ["Tailwind", "Bouw interfaces met de utilities van Tailwind CSS v4.", "tailwind/index.html", "TW", "butter", "Jaar 2 · week 1 t/m 9"],
   ].map(([title, text, href, icon, color, meta]) => `<a class="course-card card card--${color}" href="${href}"><span class="course-card__icon">${icon}</span><p class="eyebrow">${meta}</p><h2>${title}</h2><p>${text}</p><span class="card-link">Open cheatsheet <span aria-hidden="true">-&gt;</span></span></a>`).join("");
   const content = `<main id="main-content"><section class="portal-hero"><div class="container"><p class="eyebrow">Software Development · Naslagwerk</p><h1>Kies je<br><span>cheatsheet</span></h1><p>Zoek uitleg en codevoorbeelden terug voor HTML &amp; CSS, JavaScript en PHP.</p></div></section><section class="section section--white"><div class="container portal-grid">${cards}</div></section></main>`;
   fs.writeFileSync(path.join(root, "index.html"), template({ title: "Cheatsheets", courseName: "Alle cheatsheets", course: "portal", content, depth: 0, bodyClass: "portal-page" }));
@@ -279,6 +278,59 @@ function addSearch(course, week, title, url, html) {
   [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<a class="heading-link"[\s\S]*?<\/h2>([\s\S]*?)(?=<h2|$)/g)].forEach((m) => searchIndex.push({ title: plainText(m[2]), week: `${course} · ${week}`, url: `${url}#${m[1]}`, text: plainText(m[3]) }));
 }
 
-buildPortal(); buildHtmlCss(); buildJavascript(); buildPhp();
+const tailwindWeeks = [
+  ["Beginnen met Tailwind CSS", "Play CDN, Vite en utilities opzoeken", ["CDN", "Vite", "Preflight"]],
+  ["Knoppen met een duidelijke rol", "Kies kleur, vorm en ruimte per actie", ["kleur", "padding", "rand"]],
+  ["Kaarten en visuele hiërarchie", "Groepeer tekst en beeld", ["typografie", "margin", "schaduw"]],
+  ["Onderdelen uitlijnen met Flexbox", "Combineer groepen en een voortgangsbalk", ["flex", "gap", "voortgang"]],
+  ["Flexibele afmetingen en afbeeldingen", "Laat items groeien en doorlopen", ["flex-wrap", "min-width", "object-cover"]],
+  ["Navigatie voor mobiel en desktop", "Verander indeling en zichtbaarheid per schermbreedte", ["breakpoints", "hidden", "ankerlinks"]],
+  ["Formulieren en interactieve toestanden", "Maak focus, hover en disabled herkenbaar", ["focus-visible", "disabled", "transitie"]],
+  ["Licht en donker thema", "Volg de systeemvoorkeur met dark mode", ["dark:", "contrast", "thema"]],
+  ["Ontwerpkeuzes combineren en testen", "Gebruik de belangrijkste bouwstenen samen", ["Flexbox", "responsive", "focus"]],
+];
+
+function styleTailwindSections(html) {
+  const panels = {
+    "zelf-controleren": ["practice", '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'],
+    "handige-documentatie": ["resources", '<path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1v15"/>'],
+    "veelgemaakte-fouten": ["warning", '<path d="M12 3 2 21h20L12 3Zm0 6v5m0 3v1"/>'],
+  };
+  return html.split(/(?=<h2 id=")/).map((section) => {
+    const id = section.match(/^<h2 id="([^"]+)">/)?.[1];
+    if (!Object.hasOwn(panels, id)) return section;
+    const [type, icon] = panels[id];
+    const headingIcon = `<svg class="lesson-panel__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>`;
+    let body = section.replace(/^<h2[^>]*>/, (heading) => heading + headingIcon);
+    if (type === "practice") body = body.replace("<ul>", '<ol role="list">').replace("</ul>", "</ol>");
+    return `<section class="lesson-panel lesson-panel--${type}" aria-labelledby="${id}">${body}</section>`;
+  }).join("");
+}
+
+function buildTailwind() {
+  const course = "tailwind";
+  const courseName = "Tailwind";
+  ensureDir(course);
+  const cards = tailwindWeeks.map(([title, description, topics], i) => detailsCard({
+    number: i + 1, title, description, topics, href: `week-${i + 1}.html`,
+    color: i === 8 ? "mint" : weekColor(i + 1),
+  })).join("");
+  courseHome({ course, courseName, eyebrow: "Software Development · Jaar 2",
+    intro: "Van je eerste utility tot een interface die werkt op mobiel en desktop.",
+    cards, startHref: "week-1.html", art: "TW" });
+
+  tailwindWeeks.forEach(([title], index) => {
+    const week = index + 1;
+    const filename = `week-${week}.html`;
+    const markdown = fs.readFileSync(path.join(root, "content", course, `week-${week}.md`), "utf8");
+    const html = addHeadingLinks(marked.parse(markdown));
+    fs.writeFileSync(path.join(root, course, filename), lessonContent({
+      course, courseName, week, title, html: styleTailwindSections(html), current: week, hrefBack: "index.html",
+    }));
+    addSearch(courseName, `Week ${week}`, title, `${course}/${filename}`, html);
+  });
+}
+
+buildPortal(); buildHtmlCss(); buildJavascript(); buildPhp(); buildTailwind();
 fs.writeFileSync(path.join(root, "assets/js/search-index.js"), `window.SEARCH_INDEX = ${JSON.stringify(searchIndex)};\n`);
-console.log(`Gebouwd: portal, 3 cursusoverzichten en ${htmlWeeks.length + jsWeeks.length + phpWeeks.length * 2} lespagina's.`);
+console.log("Gebouwd: portal, 4 cursusoverzichten en 39 lespagina's.");

@@ -1114,6 +1114,20 @@ h2:hover .heading-link,
   background: var(--color-surface);
 }
 
+.lesson-page--tailwind .lesson-content {
+  overflow-wrap: anywhere;
+}
+
+.lesson-page--tailwind .lesson-content table {
+  table-layout: fixed;
+}
+
+@media (max-width: 40rem) {
+  .lesson-page--tailwind .lesson-content :is(td, th) {
+    padding: var(--space-2);
+  }
+}
+
 .lesson-content th,
 .lesson-content td {
   padding: var(--space-3) var(--space-4);
@@ -1503,4 +1517,142 @@ pre[class*="language-"],
   top: .1em;
   right: 0;
   margin-left: 0;
+}
+
+/* Tailwind theory: keep the reading rhythm and callouts local to this course. */
+.lesson-page--tailwind .lesson-content {
+  --lesson-h2-space: 3.5rem;
+  --lesson-h3-space: 2.5rem;
+  --lesson-h4-space: 2rem;
+}
+
+.lesson-page--tailwind .lesson-content h2 {
+  margin-block: var(--lesson-h2-space) 1.25rem;
+  padding-inline-end: 1.25rem;
+}
+
+.lesson-page--tailwind .lesson-content h3 {
+  margin-block: var(--lesson-h3-space) 1rem;
+}
+
+.lesson-page--tailwind .lesson-content h4 {
+  margin-block: var(--lesson-h4-space) .75rem;
+}
+
+.lesson-page--tailwind .lesson-content :is(h2, h3, h4):first-child {
+  margin-block-start: 0;
+}
+
+.lesson-page--tailwind .lesson-panel {
+  margin-block-start: var(--lesson-h2-space);
+  padding: 1.75rem;
+  border: 1px solid var(--panel-border);
+  border-radius: .75rem;
+  background: var(--panel-background);
+}
+
+.lesson-panel--practice {
+  --panel-background: #f1eafa;
+  --panel-border: #b6a0cd;
+  --panel-accent: #57377c;
+}
+
+.lesson-panel--resources {
+  --panel-background: #fffcf5;
+  --panel-border: #c9bbaa;
+  --panel-accent: var(--color-blue-dark);
+}
+
+.lesson-panel--warning {
+  --panel-background: #fcf1d2;
+  --panel-border: #cbb36c;
+  --panel-accent: #70520c;
+}
+
+.lesson-panel__icon {
+  display: inline-block;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-inline-end: .6rem;
+  vertical-align: .04em;
+  color: var(--panel-accent);
+}
+
+.lesson-page--tailwind .lesson-panel > :last-child {
+  margin-block-end: 0;
+}
+
+.lesson-panel--practice > ol {
+  padding: 0;
+  list-style: none;
+  counter-reset: question;
+}
+
+.lesson-panel--practice > ol > li {
+  position: relative;
+  padding-inline-start: 2.5rem;
+  counter-increment: question;
+}
+
+.lesson-panel--practice > ol > li + li {
+  margin-block-start: .85rem;
+}
+
+.lesson-panel--practice > ol > li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--panel-accent);
+  color: white;
+  font-weight: 700;
+  content: counter(question);
+}
+
+.lesson-panel--resources > ul {
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-panel--resources li + li {
+  border-block-start: 1px solid var(--panel-border);
+}
+
+.lesson-panel--resources li > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  min-height: 2.75rem;
+  padding: .5rem;
+  color: var(--panel-accent);
+}
+
+.lesson-panel--resources li > a::after {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  flex: none;
+  border-block-start: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.lesson-panel--resources a:is(:hover, :focus-visible) {
+  background: var(--color-lavender);
+}
+
+@media (max-width: 40rem) {
+  .lesson-page--tailwind .lesson-content {
+    --lesson-h2-space: 2.75rem;
+    --lesson-h3-space: 2rem;
+    --lesson-h4-space: 1.5rem;
+  }
+
+  .lesson-page--tailwind .lesson-panel {
+    padding: 1.25rem;
+  }
 }

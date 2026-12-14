@@ -4,6 +4,7 @@
 
 # Oude cheatsheets (alleen lokale bronbestanden)
 old_content/
+/tailwind-ontwerpen/
 
 # Dependencies en tijdelijke buildbestanden
 node_modules/

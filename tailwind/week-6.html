@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Week 6 - Navigatie voor mobiel en desktop uit de Tailwind cheatsheet."><meta name="theme-color" content="#e8f2eb">
+<title>Week 6 - Navigatie voor mobiel en desktop | Tailwind Cheatsheet</title>
+<link rel="stylesheet" href="../assets/css/styles.css?v=20261214-2">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js" defer></script>
+<script src="../assets/js/main.js" defer></script></head>
+<body class="week-page lesson-page--compact lesson-page--tailwind" data-root="../"><a class="skip-link" href="#main-content">Ga direct naar de inhoud</a>
+<header class="site-header"><div class="brand-row container"><a class="brand" href="../index.html">casscodes<span aria-hidden="true">*</span></a><p class="course-label">Cursus <strong>Tailwind</strong></p><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="week-navigation">Menu</button></div><div class="site-search container" role="search"><label class="visually-hidden" for="site-search-input">Zoek in alle cheatsheets</label><div class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="site-search-input" type="search" placeholder="Zoek een term..." autocomplete="off" aria-controls="search-results" aria-expanded="false"><span class="search-shortcut" aria-hidden="true">/</span><ul class="search-results" id="search-results" role="listbox" hidden></ul></div></div><nav class="week-nav" id="week-navigation" aria-label="Cheatsheet navigatie"><div class="container"><ul><li><a href="index.html">Overzicht</a></li><li><a href="week-1.html">Week 1</a></li><li><a href="week-2.html">Week 2</a></li><li><a href="week-3.html">Week 3</a></li><li><a href="week-4.html">Week 4</a></li><li><a href="week-5.html">Week 5</a></li><li><a href="week-6.html" aria-current="page">Week 6</a></li><li><a href="week-7.html">Week 7</a></li><li><a href="week-8.html">Week 8</a></li><li><a href="week-9.html">Week 9</a></li><li class="nav-courses"><a href="../index.html">Alle cursussen</a></li></ul></div></nav></header>
+<main id="main-content"><div class="container"><nav class="breadcrumb"><a href="index.html">Overzicht</a><span aria-hidden="true">/</span><span>Week 6</span></nav></div><header class="lesson-hero"><div class="container"><p class="eyebrow">Week 6</p><h1>Navigatie voor mobiel en desktop</h1></div></header><article class="lesson-content container"><nav class="lesson-toc" aria-labelledby="lesson-toc-title"><p id="lesson-toc-title">Op deze pagina</p><ol><li><a href="#lesdoelen">Lesdoelen</a></li><li><a href="#korte-herhaling">Korte herhaling</a></li><li><a href="#nieuwe-theorie">Nieuwe theorie</a></li><li><a href="#overzicht-van-utilities">Overzicht van utilities</a></li><li><a href="#codevoorbeeld">Codevoorbeeld</a></li><li><a href="#hoe-zoek-je-dit-zelf-op">Hoe zoek je dit zelf op?</a></li><li><a href="#veelgemaakte-fouten">Veelgemaakte fouten</a></li><li><a href="#zelf-controleren">Zelf controleren</a></li><li><a href="#handige-documentatie">Handige documentatie</a></li></ol></nav><h2 id="lesdoelen">Lesdoelen<a class="heading-link" href="#lesdoelen" aria-label="Link naar Lesdoelen">#</a></h2>
+<p>Na deze week kun je een compacte mobiele indeling op een breakpoint aanpassen. Je kunt minstens één utility koppelen aan gewone CSS en uitleggen waarom je die kiest.</p>
+<h2 id="korte-herhaling">Korte herhaling<a class="heading-link" href="#korte-herhaling" aria-label="Link naar Korte herhaling">#</a></h2>
+<p>Kijk terug naar <a href="week-5.html">week 5</a> voor flexibele items en beschikbare ruimte. Gebruik de Play CDN uit <a href="week-1.html">week 1</a> in je oefenbestand.</p>
+<h2 id="nieuwe-theorie">Nieuwe theorie<a class="heading-link" href="#nieuwe-theorie" aria-label="Link naar Nieuwe theorie">#</a></h2>
+<p>Tailwind werkt mobile-first. Basisclasses gelden op alle breedtes. <code>md:</code> voegt een regel toe vanaf standaard 48rem. Dit is hetzelfde idee als een CSS-mediaquery met een minimale breedte. Maak op klein scherm alleen minder belangrijke links optioneel en houd je hoofdactie bereikbaar.</p>
+<p>Met gewone CSS schrijf je deze eigenschappen in een selector voor je eigen class. Met Tailwind voeg je de bijbehorende utilities direct aan het element toe.</p>
+<h2 id="overzicht-van-utilities">Overzicht van utilities<a class="heading-link" href="#overzicht-van-utilities" aria-label="Link naar Overzicht van utilities">#</a></h2>
+<p>De waarden hieronder gaan uit van het standaardthema. Bij spacing gebruikt Tailwind meestal een berekening met de themavariabele <code>--spacing</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Utility</th>
+<th>CSS-equivalent</th>
+<th>Wat doet het?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>flex-col</code></td>
+<td>flex-direction: column</td>
+<td>Stapel op klein scherm</td>
+</tr>
+<tr>
+<td><code>md:flex-row</code></td>
+<td>flex-direction: row vanaf 48rem</td>
+<td>Zet items naast elkaar bij meer ruimte</td>
+</tr>
+<tr>
+<td><code>hidden</code></td>
+<td>display: none</td>
+<td>Verberg ook voor toetsenbord en schermlezer</td>
+</tr>
+<tr>
+<td><code>md:flex</code></td>
+<td>display: flex vanaf 48rem</td>
+<td>Toon een groep links op breed scherm</td>
+</tr>
+<tr>
+<td><code>flex-wrap</code></td>
+<td>flex-wrap: wrap</td>
+<td>Voorkom dat een rij te breed wordt</td>
+</tr>
+</tbody></table>
+<h2 id="codevoorbeeld">Codevoorbeeld<a class="heading-link" href="#codevoorbeeld" aria-label="Link naar Codevoorbeeld">#</a></h2>
+<pre><code class="language-html">&lt;nav class=&quot;flex flex-col gap-2 md:flex-row&quot; aria-label=&quot;Bibliotheek&quot;&gt;
+  &lt;a href=&quot;#openingstijden&quot;&gt;Openingstijden&lt;/a&gt;
+  &lt;a class=&quot;hidden md:block&quot; href=&quot;#collectie&quot;&gt;Collectie&lt;/a&gt;
+&lt;/nav&gt;
+&lt;section id=&quot;openingstijden&quot;&gt;Open tot 17.00 uur.&lt;/section&gt;
+&lt;section id=&quot;collectie&quot;&gt;Bekijk ons aanbod.&lt;/section&gt;
+</code></pre>
+<p>De eerste link blijft zichtbaar. De tweede verschijnt vanaf <code>md</code>. Link met <code>href</code> naar een exact overeenkomend uniek <code>id</code>. Voor een optioneel uitklapmenu kun je <code>details</code> en <code>summary</code> gebruiken. Voor de bonus kun je bijvoorbeeld <code>font-bold underline</code> combineren met <code>aria-current=&quot;location&quot;</code> op de link die werkelijk de huidige bestemming voorstelt.</p>
+<h2 id="hoe-zoek-je-dit-zelf-op">Hoe zoek je dit zelf op?<a class="heading-link" href="#hoe-zoek-je-dit-zelf-op" aria-label="Link naar Hoe zoek je dit zelf op?">#</a></h2>
+<p><strong>Ik wil dat een groep links pas op brede schermen zichtbaar wordt.</strong> Zoek in de <a href="https://tailwindcss.com/docs/">Tailwind-documentatie</a> op <code>responsive design</code>. Combineer <code>hidden</code> en <code>md:flex</code>. Verklein het venster rond 48rem en loop met Tab door de links.</p>
+<table>
+<thead>
+<tr>
+<th>Als je deze utility wilt begrijpen</th>
+<th>Zoek op</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>flex-col</code></td>
+<td><a href="https://tailwindcss.com/docs/flex-direction">flex direction</a></td>
+</tr>
+<tr>
+<td><code>md:flex-row</code></td>
+<td><a href="https://tailwindcss.com/docs/responsive-design">responsive design</a></td>
+</tr>
+<tr>
+<td><code>hidden</code></td>
+<td><a href="https://tailwindcss.com/docs/display">display</a></td>
+</tr>
+<tr>
+<td><code>md:flex</code></td>
+<td><a href="https://tailwindcss.com/docs/display">display</a></td>
+</tr>
+<tr>
+<td><code>flex-wrap</code></td>
+<td><a href="https://tailwindcss.com/docs/flex-wrap">flex wrap</a></td>
+</tr>
+</tbody></table>
+<section class="lesson-panel lesson-panel--warning" aria-labelledby="veelgemaakte-fouten"><h2 id="veelgemaakte-fouten"><svg class="lesson-panel__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3Zm0 6v5m0 3v1"/></svg>Veelgemaakte fouten<a class="heading-link" href="#veelgemaakte-fouten" aria-label="Link naar Veelgemaakte fouten">#</a></h2>
+<p><code>md:</code> betekent vanaf het breakpoint. Test beide kanten. Houd belangrijke acties buiten een verborgen groep. Gebruik geen losse <code>div</code> als link.</p>
+</section><section class="lesson-panel lesson-panel--practice" aria-labelledby="zelf-controleren"><h2 id="zelf-controleren"><svg class="lesson-panel__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Zelf controleren<a class="heading-link" href="#zelf-controleren" aria-label="Link naar Zelf controleren">#</a></h2>
+<ol role="list">
+<li>Welke class geldt al op 390px?</li>
+<li>Waarom is een verborgen link niet bereikbaar met Tab?</li>
+</ol>
+</section><section class="lesson-panel lesson-panel--resources" aria-labelledby="handige-documentatie"><h2 id="handige-documentatie"><svg class="lesson-panel__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1v15"/></svg>Handige documentatie<a class="heading-link" href="#handige-documentatie" aria-label="Link naar Handige documentatie">#</a></h2>
+<ul>
+<li><a href="https://tailwindcss.com/docs/flex-direction">flex direction</a></li>
+<li><a href="https://tailwindcss.com/docs/responsive-design">responsive design</a></li>
+<li><a href="https://tailwindcss.com/docs/display">display</a></li>
+<li><a href="https://tailwindcss.com/docs/flex-wrap">flex wrap</a></li>
+</ul>
+</section></article></main><footer class="site-footer"><div class="site-footer__inner container"><div><a class="footer-brand" href="../index.html">casscodes*</a><p>Code helder uitgelegd.</p></div><nav><a href="../index.html">Alle cursussen</a> <span aria-hidden="true">·</span> <a href="https://casscodes.com">casscodes.com</a></nav></div></footer></body></html>

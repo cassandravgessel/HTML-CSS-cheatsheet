@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Week 1 - Beginnen met Tailwind CSS uit de Tailwind cheatsheet."><meta name="theme-color" content="#e8f2eb">
+<title>Week 1 - Beginnen met Tailwind CSS | Tailwind Cheatsheet</title>
+<link rel="stylesheet" href="../assets/css/styles.css?v=20261214-2">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js" defer></script>
+<script src="../assets/js/main.js" defer></script></head>
+<body class="week-page lesson-page--compact lesson-page--tailwind" data-root="../"><a class="skip-link" href="#main-content">Ga direct naar de inhoud</a>
+<header class="site-header"><div class="brand-row container"><a class="brand" href="../index.html">casscodes<span aria-hidden="true">*</span></a><p class="course-label">Cursus <strong>Tailwind</strong></p><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="week-navigation">Menu</button></div><div class="site-search container" role="search"><label class="visually-hidden" for="site-search-input">Zoek in alle cheatsheets</label><div class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="site-search-input" type="search" placeholder="Zoek een term..." autocomplete="off" aria-controls="search-results" aria-expanded="false"><span class="search-shortcut" aria-hidden="true">/</span><ul class="search-results" id="search-results" role="listbox" hidden></ul></div></div><nav class="week-nav" id="week-navigation" aria-label="Cheatsheet navigatie"><div class="container"><ul><li><a href="index.html">Overzicht</a></li><li><a href="week-1.html" aria-current="page">Week 1</a></li><li><a href="week-2.html">Week 2</a></li><li><a href="week-3.html">Week 3</a></li><li><a href="week-4.html">Week 4</a></li><li><a href="week-5.html">Week 5</a></li><li><a href="week-6.html">Week 6</a></li><li><a href="week-7.html">Week 7</a></li><li><a href="week-8.html">Week 8</a></li><li><a href="week-9.html">Week 9</a></li><li class="nav-courses"><a href="../index.html">Alle cursussen</a></li></ul></div></nav></header>
+<main id="main-content"><div class="container"><nav class="breadcrumb"><a href="index.html">Overzicht</a><span aria-hidden="true">/</span><span>Week 1</span></nav></div><header class="lesson-hero"><div class="container"><p class="eyebrow">Week 1</p><h1>Beginnen met Tailwind CSS</h1></div></header><article class="lesson-content container"><nav class="lesson-toc" aria-labelledby="lesson-toc-title"><p id="lesson-toc-title">Op deze pagina</p><ol><li><a href="#lesdoelen">Lesdoelen</a></li><li><a href="#wat-is-tailwind-css">Wat is Tailwind CSS?</a></li><li><a href="#tailwind-toevoegen-met-de-play-cdn">Tailwind toevoegen met de Play CDN</a></li><li><a href="#tailwind-installeren-met-vite">Tailwind installeren met Vite</a></li><li><a href="#hoe-lees-je-een-utility">Hoe lees je een utility?</a></li><li><a href="#preflight">Preflight</a></li><li><a href="#hoe-zoek-je-dit-zelf-op">Hoe zoek je dit zelf op?</a></li><li><a href="#veelgemaakte-fouten">Veelgemaakte fouten</a></li><li><a href="#zelf-controleren">Zelf controleren</a></li><li><a href="#handige-documentatie">Handige documentatie</a></li></ol></nav><h2 id="lesdoelen">Lesdoelen<a class="heading-link" href="#lesdoelen" aria-label="Link naar Lesdoelen">#</a></h2>
+<p>Na deze week kun je uitleggen wat een utility is, Tailwind toevoegen aan HTML en vanuit een CSS-eigenschap een utility terugvinden.</p>
+<h2 id="wat-is-tailwind-css">Wat is Tailwind CSS?<a class="heading-link" href="#wat-is-tailwind-css" aria-label="Link naar Wat is Tailwind CSS?">#</a></h2>
+<p>Tailwind is een CSS-framework: een verzameling CSS-regels en afspraken die je kunt hergebruiken. Bij <em>utility-first</em> bouw je een stijl op uit kleine classes. Elke utility heeft een duidelijk doel, zoals padding toevoegen of een achtergrondkleur kiezen.</p>
+<p>Met gewone CSS geef je een element vaak één class en schrijf je de regels in je stylesheet. Met Tailwind kies je die regels direct in je HTML. Dat geeft meer classes, maar je werkt snel en gebruikt steeds dezelfde schaal voor kleur en ruimte. Lange classlijsten kunnen lastig te lezen zijn en het framework vraagt gewenning. CSS-kennis blijft nodig om te begrijpen waarom bijvoorbeeld een breedte of uitlijning anders uitpakt dan je verwacht.</p>
+<pre><code class="language-html">&lt;style&gt;
+  .melding {
+    padding: 1rem;
+    font-weight: 700;
+    border-radius: 0.5rem;
+  }
+&lt;/style&gt;
+&lt;p class=&quot;melding&quot;&gt;De bibliotheek is open.&lt;/p&gt;
+
+&lt;p class=&quot;p-4 font-bold rounded-lg&quot;&gt;De bibliotheek is open.&lt;/p&gt;
+</code></pre>
+<p>Beide alinea’s krijgen standaard dezelfde padding, hetzelfde gewicht en dezelfde hoekafronding.</p>
+<h2 id="tailwind-toevoegen-met-de-play-cdn">Tailwind toevoegen met de Play CDN<a class="heading-link" href="#tailwind-toevoegen-met-de-play-cdn" aria-label="Link naar Tailwind toevoegen met de Play CDN">#</a></h2>
+<p>Een CDN is een netwerk dat bestanden beschikbaar maakt via internet. Plaats het script in de head. De browser haalt Tailwind op en zet je classes tijdens het laden om in CSS. Open het bestand in je browser. Zie je een blauwe achtergrond achter de witte kop? Dan werkt Tailwind. Controleer bij problemen je internetverbinding en de script-URL in het tabblad Netwerk van je browser.</p>
+<p>Gebruik de Play CDN voor alle opdrachten in deze module. De browser moet de CSS zelf verwerken. Voor productie gebruik je vooraf gebouwde CSS.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;nl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Tailwind testen&lt;/title&gt;
+  &lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 class=&quot;bg-blue-600 p-4 text-2xl font-bold text-white&quot;&gt;Bibliotheek&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2 id="tailwind-installeren-met-vite">Tailwind installeren met Vite<a class="heading-link" href="#tailwind-installeren-met-vite" aria-label="Link naar Tailwind installeren met Vite">#</a></h2>
+<p>Vite is een ontwikkelserver en bouwtool. npm installeert JavaScript-pakketten. Installeer een actuele Node.js LTS-versie die Vite ondersteunt. npm wordt meegeleverd. Gebruik een terminal, editor en browser. Deze route is extra kennis voor toekomstige projecten.</p>
+<pre><code class="language-bash">npm create vite@latest bibliotheek -- --template vanilla
+cd bibliotheek
+npm install
+npm install tailwindcss@4 @tailwindcss/vite@4
+</code></pre>
+<p>Het eerste commando maakt een vanilla JavaScript-project. Met <code>cd</code> open je die map in de terminal. Het eerste installatiecommando haalt de projectpakketten op. Het tweede installeert Tailwind v4 en de Vite-plugin.</p>
+<p>Maak <code>vite.config.js</code> naast <code>package.json</code>:</p>
+<pre><code class="language-javascript">import { defineConfig } from &#39;vite&#39;;
+import tailwindcss from &#39;@tailwindcss/vite&#39;;
+
+export default defineConfig({
+  plugins: [tailwindcss()],
+});
+</code></pre>
+<p>Zet in <code>src/style.css</code>:</p>
+<pre><code class="language-css">@import &quot;tailwindcss&quot;;
+</code></pre>
+<p>Controleer of <code>src/main.js</code> de regel <code>import &#39;./style.css&#39;;</code> bevat en of <code>index.html</code> dat JavaScript-bestand als module laadt. Voeg de testkop uit het CDN-voorbeeld toe aan je HTML. Als de startercode de inhoud vervangt via <code>innerHTML</code>, verwijder dan die democode en behoud de CSS-import. Start met <code>npm run dev</code> de ontwikkelserver en open het adres dat Vite toont. Controleer de blauwe achtergrond. Voor een productiebuild maakt <code>npm run build</code> de map <code>dist</code>.</p>
+<h2 id="hoe-lees-je-een-utility">Hoe lees je een utility?<a class="heading-link" href="#hoe-lees-je-een-utility" aria-label="Link naar Hoe lees je een utility?">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Utility</th>
+<th>CSS bij het standaardthema</th>
+<th>Betekenis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>text-red-500</code></td>
+<td><code>color: var(--color-red-500)</code></td>
+<td>Rode tekst, tint 500</td>
+</tr>
+<tr>
+<td><code>bg-blue-600</code></td>
+<td><code>background-color: var(--color-blue-600)</code></td>
+<td>Blauwe achtergrond, tint 600</td>
+</tr>
+<tr>
+<td><code>p-4</code></td>
+<td><code>padding: 1rem</code></td>
+<td>Ruimte aan alle kanten</td>
+</tr>
+<tr>
+<td><code>px-6</code></td>
+<td><code>padding-inline: 1.5rem</code></td>
+<td>Links en rechts bij gewone horizontale tekst</td>
+</tr>
+<tr>
+<td><code>py-2</code></td>
+<td><code>padding-block: 0.5rem</code></td>
+<td>Boven en onder bij gewone horizontale tekst</td>
+</tr>
+<tr>
+<td><code>rounded-lg</code></td>
+<td><code>border-radius: 0.5rem</code></td>
+<td>Benoemde hoekafronding</td>
+</tr>
+<tr>
+<td><code>font-bold</code></td>
+<td><code>font-weight: 700</code></td>
+<td>Benoemd tekstgewicht</td>
+</tr>
+<tr>
+<td><code>w-full</code></td>
+<td><code>width: 100%</code></td>
+<td>Volledige beschikbare breedte</td>
+</tr>
+</tbody></table>
+<p>Bij kleuren is het getal een tint, meestal donkerder bij een hoger getal. Bij spacing is het een vermenigvuldiger van standaard <code>0.25rem</code>. Dus vier stappen zijn <code>1rem</code> en zes zijn <code>1.5rem</code>. Eén rem is de lettergrootte van het hoofdelement, vaak 16 CSS-pixels. In <code>px-6</code> is de x een richting, terwijl <code>px</code> in <code>16px</code> een CSS-eenheid is. Benoemde waarden zoals <code>lg</code> en <code>bold</code> verwijzen naar instellingen. Via het thema kun je bijvoorbeeld <code>--spacing</code> of kleuren veranderen.</p>
+<h2 id="preflight">Preflight<a class="heading-link" href="#preflight" aria-label="Link naar Preflight">#</a></h2>
+<p>Preflight is de basisstijl die Tailwind toevoegt. Browsermarges verdwijnen en koppen krijgen geen eigen standaardgrootte of -gewicht. Voeg bijvoorbeeld <code>text-2xl font-bold</code> toe aan een h1. Controleer bij bestaande pagina’s of je op browserstijlen vertrouwde. CassCodes toont deze code als voorbeeld, dus de reset werkt alleen in je eigen oefenbestand.</p>
+<h2 id="hoe-zoek-je-dit-zelf-op">Hoe zoek je dit zelf op?<a class="heading-link" href="#hoe-zoek-je-dit-zelf-op" aria-label="Link naar Hoe zoek je dit zelf op?">#</a></h2>
+<p>Open de <a href="https://tailwindcss.com/docs">documentatie</a> en zoek op de Engelse CSS-eigenschap. Zoek in de tabel de rij waarin de CSS doet wat je verwacht. Bij een rij als <code>p-&lt;number&gt;</code> vul je zelf een stap in. Zet één utility op je element en controleer het resultaat in je browser en via Inspecteren. Gebruik onderstaande routes.</p>
+<table>
+<thead>
+<tr>
+<th>Doel</th>
+<th>CSS-eigenschap en zoekterm</th>
+<th>Lees de tabel en kies</th>
+<th>Controle</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Achtergrond kleuren</td>
+<td><a href="https://tailwindcss.com/docs/background-color">background color</a></td>
+<td>Zoek de rij voor een kleur en kies <code>bg-blue-600</code></td>
+<td>Bekijk de achtergrond, niet de letters</td>
+</tr>
+<tr>
+<td>Ruimte binnen de rand</td>
+<td><a href="https://tailwindcss.com/docs/padding">padding</a></td>
+<td>Kies de rij voor alle zijden en vul 4 in: <code>p-4</code></td>
+<td>Bekijk de afstand van tekst tot rand</td>
+</tr>
+<tr>
+<td>Grotere tekst</td>
+<td><a href="https://tailwindcss.com/docs/font-size">font size</a></td>
+<td>Kies <code>text-xl</code> bij de gewenste grootte</td>
+<td>Vergelijk de lettergrootte</td>
+</tr>
+<tr>
+<td>Ronde hoeken</td>
+<td><a href="https://tailwindcss.com/docs/border-radius">border radius</a></td>
+<td>Kies de rij <code>rounded-lg</code></td>
+<td>Kijk naar de hoeken van een gekleurd vlak</td>
+</tr>
+<tr>
+<td>Items naast elkaar</td>
+<td><a href="https://tailwindcss.com/docs/display">display</a></td>
+<td>Kies <code>flex</code> voor <code>display: flex</code> op de ouder</td>
+<td>Controleer de positie van directe kinderen</td>
+</tr>
+<tr>
+<td>Tussenruimte</td>
+<td><a href="https://tailwindcss.com/docs/gap">gap</a></td>
+<td>Kies <code>gap-4</code> in een flex- of gridcontainer</td>
+<td>Meet de ruimte tussen de kinderen</td>
+</tr>
+</tbody></table>
+<section class="lesson-panel lesson-panel--warning" aria-labelledby="veelgemaakte-fouten"><h2 id="veelgemaakte-fouten"><svg class="lesson-panel__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3Zm0 6v5m0 3v1"/></svg>Veelgemaakte fouten<a class="heading-link" href="#veelgemaakte-fouten" aria-label="Link naar Veelgemaakte fouten">#</a></h2>
+<p>Een ontbrekende internetverbinding kan het CDN-script blokkeren. Controleer ook of je <code>text-red-500</code> gebruikt voor tekst en <code>bg-red-500</code> voor de achtergrond. Een h1 blijft een belangrijke kop voor de pagina, ook als Preflight hem klein laat ogen.</p>
+</section><section class="lesson-panel lesson-panel--practice" aria-labelledby="zelf-controleren"><h2 id="zelf-controleren"><svg class="lesson-panel__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Zelf controleren<a class="heading-link" href="#zelf-controleren" aria-label="Link naar Zelf controleren">#</a></h2>
+<ol role="list">
+<li>Wat is het verschil tussen <code>px-6</code> en <code>p-6</code>?</li>
+<li>Waarom moet je een kop zelf een lettergrootte geven?</li>
+<li>Zoek een utility op voor een grotere hoekafronding en test die op de voorbeeldkop.</li>
+</ol>
+</section><section class="lesson-panel lesson-panel--resources" aria-labelledby="handige-documentatie"><h2 id="handige-documentatie"><svg class="lesson-panel__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1v15"/></svg>Handige documentatie<a class="heading-link" href="#handige-documentatie" aria-label="Link naar Handige documentatie">#</a></h2>
+<ul>
+<li><a href="https://tailwindcss.com/docs/installation/play-cdn">Play CDN</a></li>
+<li><a href="https://tailwindcss.com/docs/installation/using-vite">Vite-installatie</a></li>
+<li><a href="https://tailwindcss.com/docs/preflight">Preflight</a></li>
+<li><a href="https://tailwindcss.com/docs/theme">Themavariabelen</a></li>
+</ul>
+</section></article></main><footer class="site-footer"><div class="site-footer__inner container"><div><a class="footer-brand" href="../index.html">casscodes*</a><p>Code helder uitgelegd.</p></div><nav><a href="../index.html">Alle cursussen</a> <span aria-hidden="true">·</span> <a href="https://casscodes.com">casscodes.com</a></nav></div></footer></body></html>
